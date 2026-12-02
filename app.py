@@ -133,7 +133,7 @@ def logout():
 
 
 # URL Checker
-@app.route("/check-url", methods=["GET", "POST"])
+@app.route("/check_url", methods=["GET", "POST"])
 def check_url():
 
     result = ""
