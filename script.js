@@ -13,7 +13,7 @@ function selectScanner(type) {
         description.innerText = "Enter a website URL to check.";
         input.placeholder = "Example: https://example.com";
         input.name = "url";
-        form.action = "/check-url";
+        form.action = "/check_url";
 
     }
 
