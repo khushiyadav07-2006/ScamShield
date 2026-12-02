@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield | Detect Scams. Protect Yourself.</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-shield-lock-fill"></i>
+                ScamShield
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#scanner">Scanner</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tips">Safety Tips</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a href="#scanner" class="btn btn-primary">
+                            Scan Now
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <span class="security-label">
+                        <i class="bi bi-shield-check"></i>
+                        YOUR DIGITAL SAFETY PARTNER
+                    </span>
+
+                    <h1>
+                        Don't Fall for Scams.
+                        <span>Stay Protected.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Protect yourself from phishing links, fraudulent
+                        messages and suspicious emails with ScamShield.
+                        Your safety starts with one simple check.
+                    </p>
+
+                    <a href="#scanner" class="btn btn-primary btn-lg">
+                        Start Scanning
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#about" class="btn btn-outline-light btn-lg ms-2">
+                        Learn More
+                    </a>
+
+                </div>
+
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+
+                    <div class="hero-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+
+                    <h4>Stay Safe Online</h4>
+                    <p>Think Before You Click.</p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SCANNER SECTION -->
+    <section class="scanner-section py-5" id="scanner">
+
+        <div class="container">
+
+            <div class="text-center mb-4">
+
+                <span class="section-label">PROTECTION CENTER</span>
+
+                <h2>Check Before You Trust</h2>
+
+                <p class="text-muted">
+                    Select what you want to check for suspicious activity.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- URL SCANNER -->
+                <div class="col-md-4">
+
+                    <div class="scanner-card">
+
+                        <div class="scanner-icon">
+                            <i class="bi bi-link-45deg"></i>
+                        </div>
+
+                        <h4>URL Scanner</h4>
+
+                        <p>
+                            Check suspicious website links before
+                            opening them.
+                        </p>
+
+                        <button type="button"
+                                class="btn btn-outline-primary w-100"
+                                onclick="selectScanner('url')">
+                            Check URL
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- MESSAGE SCANNER -->
+                <div class="col-md-4">
+
+                    <div class="scanner-card">
+
+                        <div class="scanner-icon">
+                            <i class="bi bi-chat-left-text"></i>
+                        </div>
+
+                        <h4>Message Scanner</h4>
+
+                        <p>
+                            Identify suspicious SMS and messaging
+                            content.
+                        </p>
+
+                        <button type="button"
+                                class="btn btn-outline-primary w-100"
+                                onclick="selectScanner('message')">
+                            Check Message
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- EMAIL SCANNER -->
+                <div class="col-md-4">
+
+                    <div class="scanner-card">
+
+                        <div class="scanner-icon">
+                            <i class="bi bi-envelope-exclamation"></i>
+                        </div>
+
+                        <h4>Email Scanner</h4>
+
+                        <p>
+                            Analyze email content for possible
+                            phishing indicators.
+                        </p>
+
+                        <button type="button"
+                                class="btn btn-outline-primary w-100"
+                                onclick="selectScanner('email')">
+                            Check Email
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SCANNER INPUT AREA -->
+            <div class="scan-box mt-5">
+
+                <h3 id="scanner-title">Start Your Security Check</h3>
+
+                <p id="scanner-description">
+                    Choose a scanner above to begin.
+                </p>
+
+                <form id="scanForm" method="POST" action="/check-url">
+
+                    <textarea
+                        class="form-control"
+                        id="scanInput"
+                        name="url"
+                        rows="4"
+                        placeholder="Enter suspicious website URL..."
+                        required></textarea>
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                        <i class="bi bi-search"></i>
+                        Analyze Now
+                    </button>
+
+                </form>
+
+
+                <!-- SCAN RESULT -->
+                {% if result %}
+
+                    <div class="scan-result mt-4
+                        {% if 'Suspicious' in result %}
+                            danger-result
+                        {% else %}
+                            safe-result
+                        {% endif %}">
+
+                        <div class="result-heading">
+
+                            {% if 'Suspicious' in result %}
+
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                            {% else %}
+
+                                <i class="bi bi-shield-check"></i>
+
+                            {% endif %}
+
+                            <h4>{{ result }}</h4>
+
+                        </div>
+
+
+                        {% if 'Suspicious' in result %}
+
+                            <p>
+                                <strong>Warning signs detected:</strong>
+                            </p>
+
+                            <ul>
+                                {% for warning in message.replace("Warning signs: ", "").split(", ") %}
+                                    <li>{{ warning }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            <p>
+                                Please be careful with this content.
+                            </p>
+
+                        {% else %}
+
+                            <p>{{ message }}</p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <div id="scanNotice" class="mt-3 text-muted">
+                    Select URL Scanner to check a website link.
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section py-5" id="about">
+
+        <div class="container text-center">
+
+            <span class="section-label">ABOUT SCAMSHIELD</span>
+
+            <h2>Why ScamShield?</h2>
+
+            <p class="about-description">
+                Online scams are becoming increasingly common.
+                ScamShield aims to help people recognize suspicious
+                online activity and make safer digital decisions.
+            </p>
+
+            <div class="row g-4 mt-4">
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="bi bi-search"></i>
+                        <h5>Smart Detection</h5>
+                        <p>Analyze suspicious links and messages.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="bi bi-shield-check"></i>
+                        <h5>Online Protection</h5>
+                        <p>Learn how to recognize common threats.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="bi bi-lightbulb"></i>
+                        <h5>Safety Awareness</h5>
+                        <p>Get practical digital safety recommendations.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SAFETY TIPS -->
+    <section class="tips-section py-5" id="tips">
+
+        <div class="container">
+
+            <div class="text-center mb-4">
+
+                <span class="section-label">STAY ALERT</span>
+
+                <h2>Cyber Safety Tips</h2>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="tip-card">
+                        <i class="bi bi-link-45deg"></i>
+                        Never click unknown links without checking them.
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tip-card">
+                        <i class="bi bi-key"></i>
+                        Never share your passwords or OTPs.
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tip-card">
+                        <i class="bi bi-person-lock"></i>
+                        Use strong and unique passwords.
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tip-card">
+                        <i class="bi bi-envelope-check"></i>
+                        Verify the sender before trusting emails.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer text-center">
+
+        <div class="container">
+
+            <h4>
+                <i class="bi bi-shield-lock-fill"></i>
+                ScamShield
+            </h4>
+
+            <p>Detect Scams. Protect Yourself.</p>
+
+            <p class="copyright">
+                © 2026 ScamShield. Cybersecurity Awareness Project.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ScamShield URL Checker</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>ScamShield</h1>
+        <h2>URL Safety Checker</h2>
+
+        <p>Enter a website URL to check for suspicious signs.</p>
+
+        <form method="POST">
+            <input type="text" name="url"
+                   placeholder="https://example.com" required>
+
+            <button type="submit">Check URL</button>
+        </form>
+
+        {% if result %}
+            <h2>{{ result }}</h2>
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <a href="/">Back to Home</a>
+    </div>
+
+</body>
+</html>
